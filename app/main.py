@@ -22,7 +22,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(
     title="AI Assistant API",
     description="Private Persian-first AI assistant backend.",
-    version="0.1.0",
+    version="0.2.0",
     lifespan=lifespan,
 )
 
@@ -63,6 +63,42 @@ async def health():
     }
 
 
+@app.get("/api/model-status", dependencies=[Depends(verify_access)])
+async def model_status():
+    """Check whether the configured OpenAI-compatible model server is reachable."""
+    base_url = settings.ai_model_base_url.rstrip("/")
+    if not base_url:
+        return {"connected": False, "detail": "آدرس موتور مدل تنظیم نشده است."}
+
+    headers = {}
+    if settings.ai_model_api_key:
+        headers["Authorization"] = f"Bearer {settings.ai_model_api_key}"
+
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            response = await client.get(f"{base_url}/models", headers=headers)
+            response.raise_for_status()
+            data = response.json()
+        models = data.get("data", []) if isinstance(data, dict) else []
+        model_ids = [
+            item.get("id")
+            for item in models
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+        ]
+        return {
+            "connected": bool(model_ids),
+            "configured_model": settings.ai_model_name,
+            "available_models": model_ids,
+            "detail": "اتصال به سرور مدل برقرار است." if model_ids else "سرور پاسخ داد، اما فهرست مدل‌ها خالی است.",
+        }
+    except httpx.ConnectError:
+        return {"connected": False, "detail": "سرور مدل در دسترس نیست؛ آدرس و روشن‌بودن آن را بررسی کن."}
+    except httpx.TimeoutException:
+        return {"connected": False, "detail": "بررسی سرور مدل بیش از زمان مجاز طول کشید."}
+    except (httpx.HTTPStatusError, ValueError):
+        return {"connected": False, "detail": "پاسخ سرور مدل معتبر نبود یا دسترسی رد شد."}
+
+
 @app.post("/api/chat", response_model=ChatResponse, dependencies=[Depends(verify_access)])
 async def chat(payload: ChatRequest):
     base_url = settings.ai_model_base_url.rstrip("/")
@@ -79,9 +115,9 @@ async def chat(payload: ChatRequest):
             {
                 "role": "system",
                 "content": (
-                    "تو دستیار هوشمند پروژه AI هستی. به‌صورت پیش‌فرض فارسی روان و روشن "
-                    "پاسخ بده. در برنامه‌نویسی دقیق باش؛ اگر چیزی را نمی‌دانی، صادقانه بگو. "
-                    "بدون ابزار اجرا ادعا نکن کدی را آزمایش کرده‌ای."
+                    "تو دستیار هوشمند پروژه AI هستی. به‌صورت پیش‌فرض فارسی روان، ساده و روشن "
+                    "پاسخ بده. اگر کاربر فارسی نوشت، فارسی جواب بده. در برنامه‌نویسی دقیق باش؛ "
+                    "اگر چیزی را نمی‌دانی، صادقانه بگو. بدون ابزار اجرا ادعا نکن کدی را آزمایش کرده‌ای."
                 ),
             },
             {"role": "user", "content": payload.message},
