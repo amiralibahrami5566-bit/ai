@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #0b1020;
+  color: #eef2ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0, #1d2b4a, #0b1020 52%); }
+button, textarea, input { font: inherit; }
+.shell { width: min(900px, 100%); min-height: 100vh; margin: auto; padding: 24px; display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #27334c; padding-bottom: 18px; }
+.brand-mark { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: #8b5cf6; color: white; font-weight: 800; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: 17px; margin-bottom: 5px; }
+.topbar p, .intro p, .notice { color: #9aa8c2; font-size: 13px; margin-bottom: 0; }
+.quiet-button { margin-right: auto; background: transparent; border: 1px solid #394765; color: #dbe5fa; border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+.intro { padding: 54px 8px 26px; }
+.eyebrow { color: #b7a3ff; font-size: 12px; }
+.intro h2 { font-size: clamp(24px, 5vw, 36px); margin: 12px 0; }
+.messages { display: flex; flex-direction: column; gap: 14px; flex: 1; padding: 8px 0 24px; }
+.message { max-width: 88%; padding: 14px 16px; border-radius: 16px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message.user { align-self: flex-start; background: #263653; }
+.message.assistant { align-self: flex-end; background: #171f33; border: 1px solid #2d3b57; }
+.composer { display: flex; gap: 10px; padding: 12px; background: #151d30; border: 1px solid #34415d; border-radius: 16px; }
+textarea { flex: 1; resize: vertical; min-height: 54px; max-height: 180px; border: 0; outline: 0; background: transparent; color: #fff; line-height: 1.7; }
+#send-button, .primary-button { border: 0; border-radius: 11px; background: #8b5cf6; color: white; padding: 0 20px; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+.notice { padding: 12px 4px 24px; line-height: 1.8; }
+dialog { width: min(440px, calc(100% - 28px)); border: 1px solid #394765; border-radius: 18px; color: #eef2ff; background: #151d30; }
+dialog::backdrop { background: #030712bb; }
+.dialog-content { display: grid; gap: 14px; padding: 10px; }
+.dialog-content p { color: #aab6cb; line-height: 1.8; font-size: 13px; }
+.dialog-content input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #394765; background: #0b1020; color: white; }
+.dialog-actions { display: flex; justify-content: space-between; gap: 10px; }
+@media (max-width: 560px) { .shell { padding: 16px; } .intro { padding-top: 38px; } .message { max-width: 96%; } }
