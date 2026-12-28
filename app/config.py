@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     ai_access_token: str = ""
     ai_model_base_url: str = "http://127.0.0.1:8080/v1"
-    ai_model_name: str = "Qwen3-1.7B-GGUF"
+    ai_model_name: str = "Qwen3-0.6B-Q2_K"
     ai_model_api_key: str = ""
     ai_max_tokens: int = 700
     ai_temperature: float = 0.6
