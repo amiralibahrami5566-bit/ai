@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>AI | دستیار هوشمند</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">AI</div>
+      <div>
+        <h1>دستیار هوشمند AI</h1>
+        <p>نسخه آزمایشی · فارسی</p>
+      </div>
+      <button id="settings-button" class="quiet-button" type="button">تنظیم دسترسی</button>
+    </header>
+
+    <section class="intro">
+      <span class="eyebrow">به فضای کاری AI خوش آمدی</span>
+      <h2>از ایده تا اجرا، قدم‌به‌قدم.</h2>
+      <p>درباره برنامه‌نویسی، ساخت بازی و پروژه‌هایت سؤال بپرس.</p>
+    </section>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <form id="chat-form" class="composer">
+      <textarea id="message-input" rows="2" maxlength="12000"
+        placeholder="پیامت را اینجا بنویس..." required></textarea>
+      <button id="send-button" type="submit">ارسال</button>
+    </form>
+    <p class="notice" id="status">این نسخه اولیه است؛ تا وقتی موتور مدل متصل نشود، پاسخ هوشمند تولید نمی‌کند.</p>
+  </main>
+
+  <dialog id="settings-dialog">
+    <form method="dialog" class="dialog-content">
+      <h2>تنظیم دسترسی خصوصی</h2>
+      <p>اگر مدیر سرور برای AI_ACCESS_TOKEN رمز تعیین کرده، آن را اینجا وارد کن. رمز فقط در نشست فعلی مرورگر نگهداری می‌شود.</p>
+      <label for="access-token">توکن دسترسی</label>
+      <input id="access-token" type="password" autocomplete="off" placeholder="توکن سرور">
+      <div class="dialog-actions">
+        <button id="clear-token" class="quiet-button" type="button">پاک‌کردن</button>
+        <button value="close" class="primary-button">ذخیره در این نشست</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
